@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mellow · Reels Scenarios</title>
+<style>
+  :root {
+    --paper: #F5F3EC; --surface: #FCFBF7; --ink: #181816;
+    --muted: #706E67; --divider: #D9D6CC; --accent: #181816;
+    --highlight: #EFE9D8; --bridge: #E8E2D0;
+  }
+  [data-theme="dark"] {
+    --paper: #121210; --surface: #1C1C19; --ink: #F3F1E9;
+    --muted: #AAA79E; --divider: #33332E; --accent: #F3F1E9;
+    --highlight: #2A2A25; --bridge: #3A382F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Georgia, serif;
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    transition: background .25s, color .25s;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 120px; }
+
+  header { margin-bottom: 36px; border-bottom: 1px solid var(--divider); padding-bottom: 28px; }
+  .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand h1 {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: clamp(28px, 6vw, 44px); letter-spacing: -0.02em;
+  }
+  .brand h1 em { font-style: italic; color: var(--muted); }
+  .top-actions { display: flex; gap: 10px; align-items: center; }
+  .icon-btn {
+    background: var(--surface); border: 1px solid var(--divider); color: var(--ink);
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .2s, border-color .2s;
+  }
+  .icon-btn:hover { background: var(--highlight); }
+  .meta-block { margin-top: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.6; max-width: 680px; }
+  .meta-block strong { color: var(--ink); font-weight: 600; }
+  .count {
+    display: inline-block; margin-top: 16px; font-family: Georgia, serif;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    padding: 6px 12px; border: 1px solid var(--divider); border-radius: 999px;
+  }
+
+  .filters { margin: 28px 0 32px; display: flex; flex-direction: column; gap: 14px; }
+  .search {
+    width: 100%; background: var(--surface); border: 1px solid var(--divider);
+    color: var(--ink); padding: 13px 16px; border-radius: 10px; font-size: 15px; font-family: inherit;
+  }
+  .search:focus { outline: none; border-color: var(--accent); }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    background: var(--surface); border: 1px solid var(--divider); color: var(--muted);
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    font-family: inherit; transition: all .18s;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--divider); border-radius: 14px;
+    padding: 22px; cursor: pointer; transition: transform .15s, border-color .15s;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--ink); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-num { font-family: Georgia, serif; font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+  .card-source {
+    font-size: 11px; color: var(--muted); font-style: italic;
+    padding: 4px 0; border-top: 1px dotted var(--divider);
+  }
+  .card-title {
+    font-family: Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em;
+  }
+  .block-label {
+    display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 4px;
+  }
+  .block-hook {
+    font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--ink);
+    border-left: 3px solid var(--ink); padding-left: 11px;
+  }
+  .block-meaning {
+    font-size: 13.5px; line-height: 1.5; color: var(--muted);
+    background: var(--highlight); padding: 8px 11px; border-radius: 6px;
+  }
+  .block-payoff {
+    font-size: 13.5px; line-height: 1.5; color: var(--ink); font-style: italic;
+    border-top: 1px dashed var(--divider); padding-top: 9px;
+  }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+  .tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 4px;
+    background: var(--highlight); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .tag.bridge { background: var(--bridge); color: var(--ink); }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); font-style: italic; }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.55);
+    display: none; z-index: 100; padding: 24px 16px; overflow-y: auto;
+  }
+  .overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal {
+    background: var(--paper); border: 1px solid var(--divider); border-radius: 18px;
+    max-width: 760px; width: 100%; padding: 32px 26px; margin: auto;
+  }
+  .modal-close {
+    float: right; background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 26px; line-height: 1; padding: 0 4px;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal h2 {
+    font-family: Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25;
+    margin: 14px 0 6px; letter-spacing: -0.01em;
+  }
+  .modal .m-num { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+  .modal .m-hook {
+    margin: 20px 0; padding: 16px 18px; background: var(--surface);
+    border-radius: 10px; border-left: 3px solid var(--ink); font-style: italic; font-size: 16px;
+  }
+  .modal .m-meaning {
+    margin: 0 0 8px; padding: 12px 16px; background: var(--highlight);
+    border-radius: 8px; font-size: 14.5px; color: var(--ink);
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    margin: 22px 0 10px; font-weight: 600;
+  }
+  table.story { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.story td { padding: 12px 8px; border-bottom: 1px solid var(--divider); vertical-align: top; }
+  table.story td.sec { width: 60px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.story td.line { font-weight: 500; }
+  table.story td.dir { color: var(--muted); font-size: 13px; font-style: italic; }
+  .payoff {
+    margin: 18px 0; padding: 14px 16px; background: var(--highlight); border-radius: 8px;
+    font-size: 15.5px; line-height: 1.5;
+  }
+  .cta-box, .comment-box {
+    margin: 10px 0; padding: 12px 14px; border-radius: 8px; font-size: 14.5px;
+  }
+  .cta-box { background: var(--surface); border: 1px solid var(--divider); }
+  .comment-box { background: var(--bridge); }
+  .cta-box b, .comment-box b { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+
+  .copy-btn {
+    margin-top: 22px; width: 100%; padding: 14px; background: var(--ink); color: var(--surface);
+    border: none; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 15px;
+    transition: opacity .2s;
+  }
+  .copy-btn:hover { opacity: .85; }
+  .copy-btn.copied { background: #2d6a4f; }
+
+  footer { margin-top: 60px; text-align: center; color: var(--muted); font-size: 13px; border-top: 1px solid var(--divider); padding-top: 24px; }
+
+  @media (max-width: 540px) {
+    .wrap { padding: 22px 14px 90px; }
+    .modal { padding: 24px 18px; }
+    table.story td.dir { display: block; padding-top: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Mellow <em>· Reels</em></h1>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" title="Сменить тему" aria-label="Тема">◐</button>
+      </div>
+    </div>
+    <div class="meta-block">
+      Дашборд сценариев Reels в формате говорящей головы. Две партии: <strong>партия 1</strong> — практические кейсы из проектов Влада, <strong>партия 2</strong> — личный исповедальный стиль. В каждой карточке сразу видно <strong>Хук</strong>, <strong>Смысл</strong> и <strong>Pay-off</strong>.
+    </div>
+    <span class="count" id="counter">— сценариев</span>
+  </header>
+
+  <div class="filters">
+    <input class="search" id="search" type="text" placeholder="Поиск по словам: хук, тема, смысл…" autocomplete="off">
+    <div class="chip-row" id="batchChips"></div>
+    <div class="chip-row" id="catChips"></div>
+    <div class="chip-row" id="bridgeChips"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Mellow · prepared in Mellow beta · голосом Влада · v2.0 · 2026-07-24
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script id="scenarios-data" type="application/json">{
+  "meta": {
+    "product": "Mellow",
+    "voice": "Личный, исповедальный. «Я столкнулся с X → попробовал Y → вот что вышло/понял». Честно, без выдуманной тяги. Говорящая голова, камера близко.",
+    "format": "Reels, говорящая голова. Длительность гибкая.",
+    "positioning": "Влад — solo-founder, делает AI-продукты (Mellow, YGen, ugcgo, cliper.work, flowers-on-bali). Показывает путь: создание продуктов → рост → деньги → выход.",
+    "audience": "Криэйторы, предприниматели, индихакеры. Не разработчики-глубоковники.",
+    "cta_ethic": "Mellow упоминается через реальную функциональность. prepared in Mellow beta.",
+    "version": "4.0",
+    "updated": "2026-07-24",
+    "changelog": "v4.0: добавлена партия #2 (id 21-40), личный исповедальный стиль. Исправлены фактические ошибки v3 — убрана выдуманная тяга/клиенты/выручка. Поле batch для фильтра."
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Один es-перевод → топ-3 в Мексике",
+      "hook": "Одна локализация на испанский вывела моё приложение в топ-3 в Мексике. Без рекламы.",
+      "meaning": "Малые рынки с низкой конкуренцией дают топы почти бесплатно — пока все дерутся за US.",
+      "source": "YGen (ygen.app) — ASO-аудит 2026-06-11",
+      "category": "Рост",
+      "hookType": "Конкретный результат",
+      "productBridge": false,
+      "duration": "38с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Все дерутся за US. А Мексика, Бразилия, Индия — отдают топ почти даром. Просто переведи.",
+      "cta": "Подпишись — показываю, что реально работает, а не что должно.",
+      "commentBait": "В какой стране у тебя Unexpectedly хорошо скачалось приложение?",
+      "tags": [
+        "ASO",
+        "рост",
+        "приложения"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–4",
+          "screen": "Крупно, прямо.",
+          "line": "Один перевод вывел моё приложение в топ-3.",
+          "direction": "Цифра сразу, без «привет»."
+        },
+        {
+          "sec": "4–8",
+          "screen": "Пауза.",
+          "line": "В Мексике. Без рекламы. Без бюджета.",
+          "direction": "Три удара — «без»."
+        },
+        {
+          "sec": "8–16",
+          "screen": "Жест.",
+          "line": "Просто добавил испанскую локализацию в App Store. Метаданные, скриншоты, описание.",
+          "direction": "Конкретно — что сделал."
+        },
+        {
+          "sec": "16–24",
+          "screen": "Ближе.",
+          "line": "В США — конкуренция сотни приложений. В Мексике на тот момент — почти пусто.",
+          "direction": "Контраст рынков."
+        },
+        {
+          "sec": "24–32",
+          "screen": "Медленно.",
+          "line": "Все дерутся за US. А Мексика, Бразилия, Индия — отдают топ почти даром.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "32–38",
+          "screen": "Текст вопроса.",
+          "line": "В какой стране у тебя неожиданно зашло? Подписывайся.",
+          "direction": "CTA + комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 2,
+      "title": "44 ролика из одного стрима",
+      "hook": "Из одного трёхчасового стрима я вырезал 44 ролика. Вот как.",
+      "meaning": "Длинный контент — это месторождение. Один эфир кормит месяц коротких видео.",
+      "source": "ClipTraffic-Shorts — пакет 2026-07-15 (44-shorts-v5)",
+      "category": "Контент",
+      "hookType": "Цифра + интрига",
+      "productBridge": false,
+      "duration": "40с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Один стрим = месяц контента. Перестань снимать с нуля — начни резать то, что уже есть.",
+      "cta": "Подпишись — покажу весь пайплайн.",
+      "commentBait": "Какой твой старый контент можно порезать прямо сейчас?",
+      "tags": [
+        "контент",
+        "shorts",
+        "автоматизация"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–4",
+          "screen": "Крупно.",
+          "line": "Из одного стрима — сорок четыре ролика.",
+          "direction": "Цифра сразу."
+        },
+        {
+          "sec": "4–8",
+          "screen": "Пауза.",
+          "line": "Трёхчасовой эфир. Один.",
+          "direction": "Уточнение масштаба."
+        },
+        {
+          "sec": "8–17",
+          "screen": "Жест — перечисляешь.",
+          "line": "Whisper расшифровывает речь. Скрипт ищет закрытые сделки. FFmpeg режет по таймингам.",
+          "direction": "Конкретно — три шага, инструменты по имени."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Каждый ролик — одна мысль, одна сделка, одна шутка. Не три в одном.",
+          "direction": "Правило — «один ролик = одна мысль»."
+        },
+        {
+          "sec": "25–34",
+          "screen": "Медленно.",
+          "line": "Один стрим = месяц контента. Перестань снимать с нуля — начни резать то, что уже есть.",
+          "direction": "Pay-off — сдвиг мышления."
+        },
+        {
+          "sec": "34–40",
+          "screen": "Текст вопроса.",
+          "line": "Какой твой старый контент можно порезать сейчас? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 3,
+      "title": "Забанили в OpenRouter — перешли за вечер",
+      "hook": "Нас забанили в сервисе, на котором держалось всё приложение. За вечер перешли на другой.",
+      "meaning": "Зависимость от одного провайдера —炸弹. Держи план Б готовым всегда.",
+      "source": "YGen — переход OpenRouter → Fireworks AI, март 2026",
+      "category": "История",
+      "hookType": "Кризис + решение",
+      "productBridge": false,
+      "duration": "42с",
+      "viralPotential": "Высокий",
+      "payoff": "Тебя забанят. Не «если» — «когда». Вопрос только в том, есть ли у тебя план Б.",
+      "cta": "Подпишись — показываю, как строить так, чтобы не падать.",
+      "commentBait": "Какой сервис, если пропадет, уложит твой продукт?",
+      "tags": [
+        "риск",
+        "провайдеры",
+        "стори"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Нас забанили.",
+          "direction": "Два слова, дать повисеть."
+        },
+        {
+          "sec": "5–12",
+          "screen": "Прямо.",
+          "line": "В сервисе, на котором держалось всё приложение. Оплата, генерация, всё.",
+          "direction": "Масштаб катастрофы."
+        },
+        {
+          "sec": "12–20",
+          "screen": "Чуть быстрее.",
+          "line": "Что сделал: нашёл аналог, переписал API-вызовы, переключил. К утру работало.",
+          "direction": "Конкретно — три действия."
+        },
+        {
+          "sec": "20–28",
+          "screen": "Задумчиво.",
+          "line": "Не потому что я крутой. А потому что знал, что это случится.",
+          "direction": "Сдвиг — «не крутизна, а готовность»."
+        },
+        {
+          "sec": "28–36",
+          "screen": "Ближе, медленно.",
+          "line": "Тебя забанят. Не «если» — «когда».",
+          "direction": "Pay-off — два удара."
+        },
+        {
+          "sec": "36–42",
+          "screen": "Текст вопроса.",
+          "line": "Какой сервис, если пропадёт, уложит твой продукт?",
+          "direction": "Болезненный вопрос в комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 4,
+      "title": "Lighthouse 100 без фреймворков",
+      "hook": "Мой магазин на чистом HTML бьёт Lighthouse 100. Shopify-конкуренты — 60.",
+      "meaning": "Скорость — это бесплатно, если не тащить лишнее. Чистый HTML + Vercel быстрее любой CMS.",
+      "source": "flowers-on-bali — flowersonbali.com, метрики подтверждены",
+      "category": "Рост",
+      "hookType": "Сравнение",
+      "productBridge": false,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "Shopify удобен. Но за удобство ты платишь скоростью. А скорость — это продажи.",
+      "cta": "Подпишись — про то, как делать быстро и просто.",
+      "commentBait": "Какой твой Lighthouse score? Честно.",
+      "tags": [
+        "скорость",
+        "SEO",
+        "бизнес"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Мой магазин бьёт Lighthouse сто.",
+          "direction": "Цифра сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Из ста. По всем метрикам.",
+          "direction": "Уточнение."
+        },
+        {
+          "sec": "9–16",
+          "screen": "Жест.",
+          "line": "Shopify-конкуренты в той же нише — шестьдесят. Иногда меньше.",
+          "direction": "Конкретное сравнение с цифрами."
+        },
+        {
+          "sec": "16–24",
+          "screen": "Ближе.",
+          "line": "Разница — чистый HTML вместо тяжёлой CMS. Никакого JavaScript-фреймворка. Картинки оптимизирует Vercel.",
+          "direction": "Что реально даёт скорость."
+        },
+        {
+          "sec": "24–31",
+          "screen": "Медленно.",
+          "line": "Shopify удобен. Но за удобство ты платишь скоростью. А скорость — это продажи.",
+          "direction": "Pay-off — неудобная правда."
+        },
+        {
+          "sec": "31–36",
+          "screen": "Текст вопроса.",
+          "line": "Какой у тебя Lighthouse? Честно. Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 5,
+      "title": "100 лидов из Telegram за 10 минут",
+      "hook": "Я нашёл 100 потенциальных клиентов в Telegram за 10 минут. Без вручную.",
+      "meaning": "Твои клиенты уже общаются где-то в чатах. Парсинг находит их автоматически.",
+      "source": "tg-parser — пайплайн scrape → AI-классификация → CSV",
+      "category": "Продажи",
+      "hookType": "Результат + интрига",
+      "productBridge": false,
+      "duration": "40с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Клиенты не в рекламе. Они в чатах, где уже обсуждают твою нишу. Научись их находить.",
+      "cta": "Подпишись — про рост без рекламы.",
+      "commentBait": "В каких чатах сидят твои клиенты?",
+      "tags": [
+        "лиды",
+        "Telegram",
+        "рост"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–4",
+          "screen": "Крупно.",
+          "line": "Сто клиентов за десять минут.",
+          "direction": "Цифра сразу."
+        },
+        {
+          "sec": "4–8",
+          "screen": "Пауза.",
+          "line": "В Telegram. Без рекламы. Вручную — ноль.",
+          "direction": "Три «без/ноль»."
+        },
+        {
+          "sec": "8–17",
+          "screen": "Жест — перечисляешь.",
+          "line": "Скрипт заходит в целевые чаты. Собирает авторов и упоминания. AI оценивает: подходит — не подходит.",
+          "direction": "Конкретно — три шага."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "На выходе — таблица: имя, контакт, насколько горячий. Готова для рассылки.",
+          "direction": "Конкретный результат."
+        },
+        {
+          "sec": "25–33",
+          "screen": "Медленно.",
+          "line": "Клиенты не в рекламе. Они в чатах, где обсуждают твою нишу. Научись их находить.",
+          "direction": "Pay-off — сдвиг."
+        },
+        {
+          "sec": "33–40",
+          "screen": "Текст вопроса.",
+          "line": "В каких чатах сидят твои клиенты? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 6,
+      "title": "Магазин без Shopify",
+      "hook": "Я запустил магазин на Бали без Shopify. Заказы идут в Telegram.",
+      "meaning": "Не нужен сложный стек. HTML + мессенджер + Vercel = работающий бизнес.",
+      "source": "flowers-on-bali — реальный работающий бизнес",
+      "category": "Бизнес",
+      "hookType": "Против тренда",
+      "productBridge": false,
+      "duration": "38с",
+      "viralPotential": "Высокий",
+      "payoff": " Shopify — не условие запуска. Условие запуска — первый заказ. Всё остальное — отговорки.",
+      "cta": "Подпишись — показываю, как запускать реально.",
+      "commentBait": "Что тебе говорит «я не могу запустить, потому что нет…»?",
+      "tags": [
+        "бизнес",
+        "запуск",
+        "MVP"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Магазин на Бали. Без Shopify.",
+          "direction": "Сразу два факта."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Заказы идут в Telegram и WhatsApp.",
+          "direction": "Как это работает."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Чистый HTML, каталог, кнопка «заказать» открывает чат с предзаполненным сообщением.",
+          "direction": "Конкретно — что внутри."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Никакой корзины, оплаты, инвентаря. Клиент пишет — я отвечаю — отправляю цветы.",
+          "direction": "Простой цикл."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Shopify — не условие запуска. Условие запуска — первый заказ.",
+          "direction": "Pay-off — два удара."
+        },
+        {
+          "sec": "32–38",
+          "screen": "Текст вопроса.",
+          "line": "Что тебе говорит «не могу запустить, потому что нет…»?",
+          "direction": "В комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 7,
+      "title": "Три цены сразу: IDR, RUB, USDT",
+      "hook": "В моём магазине цена считается сразу в трёх валютах. Живые курсы.",
+      "meaning": "Сложные сценарии (мультивалютность, крипта) решаются простыми функциями, а не тяжёлыми плагинами.",
+      "source": "flowers-on-bali — store.js, функция makePrices()",
+      "category": "Бизнес",
+      "hookType": "Демонстрация",
+      "productBridge": false,
+      "duration": "32с",
+      "viralPotential": "Средний",
+      "payoff": "Сложная фича — это часто просто одна функция. Не бойся их добавлять.",
+      "cta": "Подпишись — про простые решения сложного.",
+      "commentBait": "Какая «сложная» фича в твоём продукте оказалась простой?",
+      "tags": [
+        "бизнес",
+        "разработка",
+        "простота"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно, с экраном магазина на фоне.",
+          "line": "Три цены сразу. Рупии, рубли, USDT.",
+          "direction": "Показать/demo."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Прямо.",
+          "line": "Живые курсы. Обновляются.",
+          "direction": "Уточнение."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Весь код — одна функция: берёт курс, умножает, показывает. Всё.",
+          "direction": "Конкретно — «одна функция»."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Никакого плагина. Никакого API-шлюза. Тридцать строк.",
+          "direction": "Контраст с «тяжёлым» решением."
+        },
+        {
+          "sec": "24–29",
+          "screen": "Медленно.",
+          "line": "Сложная фича — это часто просто одна функция. Не бойся их добавлять.",
+          "direction": "Pay-off — инсайт."
+        },
+        {
+          "sec": "29–32",
+          "screen": "Текст вопроса.",
+          "line": "Какая фича оказалась проще, чем думал?",
+          "direction": "В комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 8,
+      "title": "Подписка без триала — $14.99",
+      "hook": "Я продаю приложение за $14.99 без бесплатного периода. Все говорили — не залетит.",
+      "meaning": "Высокая цена без триала фильтрует мусорных юзеров и привлекает платящих.",
+      "source": "YGen iOS — paid-only с 2026-04-18, StoreKit 2 / RevenueCat",
+      "category": "Деньги",
+      "hookType": "Против совета",
+      "productBridge": false,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "Бесплатные юзеры жрут поддержку и не платят. Дорогие — платят и молчат. Выбирай вторых.",
+      "cta": "Подпишись — про то, как зарабатывать, а не гнаться за скачиваниями.",
+      "commentBait": "Ты бы поставил триал или нет? Почему?",
+      "tags": [
+        "деньги",
+        "подписки",
+        "ценовая"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Платное приложение. Четырнадцать девяносто девять.",
+          "direction": "Цена сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Без триала. Сразу оплата.",
+          "direction": "Уточнение — «без»."
+        },
+        {
+          "sec": "9–16",
+          "screen": "Честно.",
+          "line": "Все советовали: «поставь триал, иначе не скачают».",
+          "direction": "Цитируешь советников."
+        },
+        {
+          "sec": "16–24",
+          "screen": "Ближе.",
+          "line": "Не поставил. И знаете что? Скачивают. И платят.",
+          "direction": "Контр-удар с результатом."
+        },
+        {
+          "sec": "24–31",
+          "screen": "Медленно.",
+          "line": "Бесплатные юзеры жрут поддержку и не платят. Дорогие — платят и молчат.",
+          "direction": "Pay-off — неудобная правда."
+        },
+        {
+          "sec": "31–36",
+          "screen": "Текст вопроса.",
+          "line": "Ты бы поставил триал? Почему? Подписывайся.",
+          "direction": "Спорный вопрос в комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 9,
+      "title": "Скриншоты в стор — автоматически",
+      "hook": "Я больше не делаю скриншоты для App Store вручную. Скрипт делает 18 штук за минуту.",
+      "meaning": "Рутина, которую ты делаешь руками — кандидат на автоматизацию. Каждый раз.",
+      "source": "YGen iOS — compose_screenshots.py (Pillow), 6 экранов × 3 языка × 2 размера",
+      "category": "Автоматизация",
+      "hookType": "Цифра + контраст",
+      "productBridge": false,
+      "duration": "34с",
+      "viralPotential": "Высокий",
+      "payoff": "Если ты делаешь одно и то же дважды — второй раз делай скриптом. Рутина сжирает тебя.",
+      "cta": "Подпишись — про автоматизацию рутины.",
+      "commentBait": "Какую рутину ты до сих пор делаешь руками?",
+      "tags": [
+        "автоматизация",
+        "ASO",
+        "рутина"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Восемнадцать скриншотов за минуту.",
+          "direction": "Цифра сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Для App Store. Шесть экранов, три языка, два размера.",
+          "direction": "Конкретика масштаба."
+        },
+        {
+          "sec": "9–16",
+          "screen": "Жест.",
+          "line": "Раньше — три часа в Фигме на каждое обновление. Сейчас — одна команда.",
+          "direction": "Контраст «было/стало»."
+        },
+        {
+          "sec": "16–24",
+          "screen": "Ближе.",
+          "line": "Скрипт берёт ассеты, собирает, локализует, сохраняет. Я проверяю и заливаю.",
+          "direction": "Что делает скрипт."
+        },
+        {
+          "sec": "24–30",
+          "screen": "Медленно.",
+          "line": "Делаешь одно и то же дважды? Второй раз — делай скриптом. Рутина сжирает тебя.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "30–34",
+          "screen": "Текст вопроса.",
+          "line": "Какую рутину ты до сих пор делаешь руками?",
+          "direction": "В комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 10,
+      "title": "AI-чат, который не может навредить",
+      "hook": "Я сделал AI-ассистента, который НЕ может опубликовать за тебя. Это лучшее, что в нём есть.",
+      "meaning": "Лучший AI-продукт — не тот, что делает всё сам. А тот, что не может сделать лишнего.",
+      "source": "Mellow — assistant-agent.md, allowlist действий",
+      "category": "Продуктовая",
+      "hookType": "Контр-ожидание",
+      "productBridge": true,
+      "duration": "38с",
+      "viralPotential": "Средний",
+      "payoff": "Хороший ассистент не делает за тебя. Он убирает всё, что мешало тебе сделать самому.",
+      "cta": "Mellow — в бете. Ссылка в профиле.",
+      "commentBait": "Что ИИ должен делать за тебя, а что — никогда?",
+      "tags": [
+        "Mellow",
+        "AI",
+        "продукт"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "AI-ассистент, который не может опубликовать за тебя.",
+          "direction": "Контр-ожидание сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Я сам его так настроил.",
+          "direction": "Лично."
+        },
+        {
+          "sec": "9–16",
+          "screen": "Чуть улыбка.",
+          "line": "Это в моём приложении. Сначала все спрашивают: «зачем?»",
+          "direction": "Ирония — «зачем»."
+        },
+        {
+          "sec": "16–24",
+          "screen": "Серьёзнее.",
+          "line": "Потому что пост, написанный не тобой, — это не твой пост. И люди это чувствуют.",
+          "direction": "Весомо."
+        },
+        {
+          "sec": "24–32",
+          "screen": "Ближе, медленно.",
+          "line": "Хороший ассистент не делает за тебя. Он убирает всё, что мешало тебе сделать самому.",
+          "direction": "Pay-off."
+        },
+        {
+          "sec": "32–38",
+          "screen": "Текст CTA.",
+          "line": "Это Mellow. Бета — ссылка в профиле.",
+          "direction": "Продуктовый мост."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 11,
+      "title": "Поставил $0.15 — конкуренты $6",
+      "hook": "Конкуренты берут $6 за аккаунт в месяц. Я считал — реально стоит $0.15.",
+      "meaning": "Понимай свою юнит-экономику. Часто можно быть в 40 раз дешевле и всё равно зарабатывать.",
+      "source": "Mellow — unit-economics-2026-07.md, Post for Me $0.15 vs $6",
+      "category": "Деньги",
+      "hookType": "Сравнение цен",
+      "productBridge": true,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "Если ты знаешь свои цифры — ты можешь быть в сорок раз дешевле и всё равно расти. Конкуренты — не знают.",
+      "cta": "Подпишись — про деньги и экономику продуктов.",
+      "commentBait": "Знаешь свою реальную стоимость обслуживания клиента?",
+      "tags": [
+        "деньги",
+        "экономика",
+        "Mellow"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Конкуренты — шесть долларов за аккаунт.",
+          "direction": "Цена конкурента."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Реальная себестоимость — пятнадцать центов.",
+          "direction": "Твист — реальная цифра."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Я сел и посчитал: сервер, API, AI-модель на каждый запрос. Всё. Пятнадцать центов.",
+          "direction": "Конкретно — что считал."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Конкуренты берут шесть. Не потому что стоит шесть. А потому что не считали.",
+          "direction": "Инсайт — «не считали»."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Знаешь свои цифры — будь в сорок раз дешевле и расти. Конкуренты — не знают.",
+          "direction": "Pay-off — преимущество."
+        },
+        {
+          "sec": "31–36",
+          "screen": "Текст вопроса.",
+          "line": "Знаешь свою реальную стоимость клиента? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 12,
+      "title": "Промпт → готовый лендинг",
+      "hook": "Ввожу описание бизнеса. Через минуту — готовый лендинг. Полностью.",
+      "meaning": "Генерация кода по промпту — уже реальность. Месяц работы → минуты.",
+      "source": "BanchGen / StoryPortfolio — AI-генерация лендингов",
+      "category": "AI",
+      "hookType": "Демонстрация",
+      "productBridge": false,
+      "duration": "34с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Лендинг больше не стоит месяц и тысячу долларов. Он стоит промпт и минуту.",
+      "cta": "Подпишись — показываю, что AI уже умеет.",
+      "commentBait": "Опиши свой бизнес одним предложением — представь, какой лендинг бы получился.",
+      "tags": [
+        "AI",
+        "генерация",
+        "лендинги"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно, на фоне — демо генерации.",
+          "line": "Ввожу описание. Через минуту — лендинг.",
+          "direction": "Показ/demo."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Прямо.",
+          "line": "Полностью. Текст, дизайн, адаптив.",
+          "direction": "Уточнение — «полностью»."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "AI генерирует HTML на лету, я вижу превью, пока он ещё печатает.",
+          "direction": "Конкретно — как работает."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Раньше — неделя с разработчиком. Сейчас — минута и одна команда.",
+          "direction": "Контраст «было/стало»."
+        },
+        {
+          "sec": "24–30",
+          "screen": "Медленно.",
+          "line": "Лендинг больше не стоит месяц и тысячу долларов. Он стоит промпт и минуту.",
+          "direction": "Pay-off — сдвиг рынка."
+        },
+        {
+          "sec": "30–34",
+          "screen": "Текст вопроса.",
+          "line": "Опиши свой бизнес одним предложением. Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 13,
+      "title": "Зачем я публикую в Threads по 10 раз в день",
+      "hook": "Я публикую до десяти постов в день. Это в два раза меньше, чем у Хормози.",
+      "meaning": "Частота публикации — это тестируемые гипотезы. Больше постов = больше данных о том, что цепляет.",
+      "source": "Mellow — threads-founder-publishing.md, «Hormozi-lite» режим",
+      "category": "Рост",
+      "hookType": "Цифра + сравнение",
+      "productBridge": false,
+      "duration": "34с",
+      "viralPotential": "Средний",
+      "payoff": "Каждый пост — тест. Десять постов — десять тестов в день. Ты учишься в сорок раз быстрее, чем с одним постом в неделю.",
+      "cta": "Подпишись — про рост через эксперименты.",
+      "commentBait": "Сколько постов в неделю у тебя сейчас?",
+      "tags": [
+        "рост",
+        "контент",
+        "частота"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Десять постов в день.",
+          "direction": "Цифра сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Это в два раза меньше, чем у Хормози.",
+          "direction": "Сравнение с известным."
+        },
+        {
+          "sec": "9–16",
+          "screen": "Жест.",
+          "line": "Все говорят: «качество важнее количества». Я говорю: это не количество. Это тесты.",
+          "direction": "Контр-совету."
+        },
+        {
+          "sec": "16–24",
+          "screen": "Ближе.",
+          "line": "Каждый пост — гипотеза. Какой хук сработает, какая тема зайдёт.",
+          "direction": "Конкретно — что тестируешь."
+        },
+        {
+          "sec": "24–30",
+          "screen": "Медленно.",
+          "line": "Десять постов — десять тестов в день. Учишься в сорок раз быстрее, чем с одним в неделю.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "30–34",
+          "screen": "Текст вопроса.",
+          "line": "Сколько постов в неделю у тебя? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 14,
+      "title": "Бот-снайпер подарков Telegram",
+      "hook": "Я написал бота, который покупает редкие подарки в Telegram быстрее людей.",
+      "meaning": "Автоматизация побеждает реакцию человека. Миллисекунды решают.",
+      "source": "GiftScript / GiftBot — авто-снайпер Star Gifts, проверка каждые 100мс",
+      "category": "Автоматизация",
+      "hookType": "Демонстрация силы",
+      "productBridge": false,
+      "duration": "34с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Человек реагирует за секунды. Бот — за миллисекунды. В скорости конкуренции побеждает тот, кто её автоматизирует.",
+      "cta": "Подпишись — про автоматизацию, которая обыгрывает людей.",
+      "commentBait": "Где бы ты поставил бота против людей?",
+      "tags": [
+        "боты",
+        "автоматизация",
+        "Telegram"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Бот покупает подарки быстрее людей.",
+          "direction": "Сразу суть."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Редкие. Лимитированные. Пока ты видел — уже куплено.",
+          "direction": "Уточнение — какие."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Проверяет каждые сто миллисекунд. Фильтрует по цене и тиражу. Покупает автоматически.",
+          "direction": "Конкретно — как работает."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Я testeдовал вручную — не успевал. Бот — успевает всегда.",
+          "direction": "Личный контраст."
+        },
+        {
+          "sec": "24–30",
+          "screen": "Медленно.",
+          "line": "Человек — секунды. Бот — миллисекунды. В скорости конкуренции побеждает автоматизация.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "30–34",
+          "screen": "Текст вопроса.",
+          "line": "Где бы ты поставил бота против людей? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 15,
+      "title": "Нас нашёл Google без SEO-агентства",
+      "hook": "Мой магазин на Бали нашли в Google. Без SEO-агентства. Без платных ссылок.",
+      "meaning": "Локальное SEO работает, когда делаешь конкретные вещи: hreflang, чистые URL, скорость.",
+      "source": "flowers-on-bali — SEO-SEMANTICS.md, двухязычная локальная SEO",
+      "category": "Рост",
+      "hookType": "Результат + «без»",
+      "productBridge": false,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "SEO-агентства продают магию. На деле — это конкретный список скучных вещей, которые работают.",
+      "cta": "Подпишись — про рост без агентств и рекламы.",
+      "commentBait": "Ты когда-нибудь нанимал SEO-агентство? Как прошло?",
+      "tags": [
+        "SEO",
+        "рост",
+        "бизнес"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Нашли в Google. Без агентства.",
+          "direction": "Сразу результат + «без»."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Без платных ссылок. Без рекламы.",
+          "direction": "Ещё «без»."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест — перечисляешь.",
+          "line": "Что сделал: два языка с правильными hreflang. Чистые URL. Быстрая загрузка. Google Business профиль.",
+          "direction": "Конкретно — список."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Скучные вещи. Никакой магии. Но они работают.",
+          "direction": "Честно."
+        },
+        {
+          "sec": "24–31",
+          "screen": "Медленно.",
+          "line": "Агентства продают магию. На деле — это конкретный список скучных вещей.",
+          "direction": "Pay-off — разоблачение."
+        },
+        {
+          "sec": "31–36",
+          "screen": "Текст вопроса.",
+          "line": "Нанимал SEO-агентство? Как прошло? Подписывайся.",
+          "direction": "Спорный вопрос в комменты."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 16,
+      "title": "Клиент без ленты — суперспособность",
+      "hook": "Я сделал приложение, где можно публиковать в Instagram, не видя ленту.",
+      "meaning": "Убери главное препятствие (ленту) — и сложное действие (публикацию) станет простым.",
+      "source": "Mellow — публикация без feed/likes/comments",
+      "category": "Продуктовая",
+      "hookType": "Неожиданная фича",
+      "productBridge": true,
+      "duration": "38с",
+      "viralPotential": "Высокий",
+      "payoff": "Лента крадёт не время. Она крадёт мысль, с которой ты пришёл. Убери её — и публикация станет простым действием.",
+      "cta": "Mellow — публикация без ленты. Бета.",
+      "commentBait": "Как часто ты заходишь выложить — и забываешь, зачем?",
+      "tags": [
+        "Mellow",
+        "Instagram",
+        "продукт"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Приложение, где можно публиковать в Instagram.",
+          "direction": "Начало."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Не видя ленты.",
+          "direction": "Твист — две секунды молчания."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Захожу выложить одно фото — через час знаю про всех. Кроме того, зачем зашёл.",
+          "direction": "Узнаваемая боль."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Поэтому я убрал ленту. Вообще. Только публикация и планировщик.",
+          "direction": "Решение — конкретное."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Лента крадёт не время. Она крадёт мысль, с которой ты пришёл.",
+          "direction": "Pay-off — инсайт."
+        },
+        {
+          "sec": "32–38",
+          "screen": "Текст CTA.",
+          "line": "Mellow — публикация без ленты. Бета — ссылка в профиле.",
+          "direction": "Продуктовый мост."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 17,
+      "title": "Деньги кроном каждые 15 минут",
+      "hook": "Моя платформа начисляет деньги криэйторам автоматически каждые 15 минут.",
+      "meaning": "Финансовая логика в продукте должна быть автоматической, но защищённой от накрутки.",
+      "source": "cliper.work — pg_cron → apply_clip_metrics, SECURITY DEFINER",
+      "category": "Автоматизация",
+      "hookType": "Демонстрация",
+      "productBridge": false,
+      "duration": "36с",
+      "viralPotential": "Средний",
+      "payoff": "Деньги в продукте должны двигаться сами. Но так, чтобы никто не мог их накрутить. Это архитектура, не кнопка.",
+      "cta": "Подпишись — про то, как строить продукты с деньгами.",
+      "commentBait": "Что в твоём продукте до сих пор делается вручную?",
+      "tags": [
+        "автоматизация",
+        "деньги",
+        "архитектура"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Деньги начисляются каждые пятнадцать минут.",
+          "direction": "Цифра сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Автоматически. Без меня.",
+          "direction": "Уточнение — «без»."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Платформа считает просмотры клипов, умножает на ставку, начисляет криэйтору. По расписанию.",
+          "direction": "Конкретно — что происходит."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "И главное — криэйтор не может это накрутить. Логика недоступна с его стороны.",
+          "direction": "Ключевое — защита."
+        },
+        {
+          "sec": "24–31",
+          "screen": "Медленно.",
+          "line": "Деньги в продукте должны двигаться сами. Но так, чтобы никто не накрутил.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "31–36",
+          "screen": "Текст вопроса.",
+          "line": "Что в твоём продукте до сих пор вручную? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 18,
+      "title": "Я продаю компанию — вот путь",
+      "hook": "Моя цель — продать компанию за двадцать-тридцать миллионов. Вот как я к этому иду.",
+      "meaning": "Выход (exit) — это не удача. Это математика: MRR × мультипликатор, и каждый шаг работает на эту цифру.",
+      "source": "Quietly founder growth strategy — $25-35M net, ~8x ARR",
+      "category": "Founder",
+      "hookType": "Личная цель + цифра",
+      "productBridge": true,
+      "duration": "44с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Выход — не лотерея. Это математика, в которой каждый день работы либо приближает тебя к цифре, либо нет.",
+      "cta": "Подпишись — показываю весь путь к выходу.",
+      "commentBait": "Какая твоя цифра выхода? Назови.",
+      "tags": [
+        "founder",
+        "выход",
+        "деньги"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–6",
+          "screen": "Крупно, тихо.",
+          "line": "Моя цель — продать компанию.",
+          "direction": "Лично, без пафоса."
+        },
+        {
+          "sec": "6–10",
+          "screen": "Пауза.",
+          "line": "За двадцать-тридцать миллионов.",
+          "direction": "Цифра — конкретная."
+        },
+        {
+          "sec": "10–18",
+          "screen": "Жест.",
+          "line": "Это не мечта. Это математика: MRR умножить на мультипликатор.",
+          "direction": "Сдвиг — «не мечта, а математика»."
+        },
+        {
+          "sec": "18–27",
+          "screen": "Ближе.",
+          "line": "Каждый подписчик, каждый платящий юзер, каждая фича — работает на эту цифру. Или нет.",
+          "direction": "Конкретно — что работает на цель."
+        },
+        {
+          "sec": "27–36",
+          "screen": "Медленно.",
+          "line": "Выход — не лотерея. Это математика, где каждый день либо приближает к цифре, либо нет.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "36–40",
+          "screen": "Текст вопроса.",
+          "line": "Какая твоя цифра выхода? Назови.",
+          "direction": "Болезненный вопрос."
+        },
+        {
+          "sec": "40–44",
+          "screen": "Полуулыбка.",
+          "line": "Если не можешь назвать — вот с этого и начни.",
+          "direction": "Укол + CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 19,
+      "title": "5 продуктов соло — как я тащу",
+      "hook": "Я тащу пять продуктов одновременно. Соло. Вот как это вообще возможно.",
+      "meaning": "Несколько продуктов возможны, когда у тебя общая инфраструктура и ты не пишешь всё с нуля.",
+      "source": "Портфель: Mellow, YGen, ugcgo, cliper.work, flowers-on-bali",
+      "category": "Founder",
+      "hookType": "Провокация",
+      "productBridge": false,
+      "duration": "40с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Несколько продуктов — это не распыл. Это общая инфраструктура, которая делает каждый следующий продукт дешевле.",
+      "cta": "Подпишись — показываю, как строить портфель продуктов.",
+      "commentBait": "Сколько продуктов у тебя параллельно?",
+      "tags": [
+        "founder",
+        "портфель",
+        "соло"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Пять продуктов. Соло. Одновременно.",
+          "direction": "Три удара."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Все говорят — это невозможно.",
+          "direction": "Цитируешь скептиков."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Секрет — не в скорости. А в том, что я не пишу всё с нуля каждый раз.",
+          "direction": "Сдвиг — «не скорость, а переиспользование»."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Одни и те же инструменты: Supabase, Vercel, AI-модели. Обученные промпты. Готовые куски.",
+          "direction": "Конкретно — что переиспользую."
+        },
+        {
+          "sec": "25–33",
+          "screen": "Медленно.",
+          "line": "Каждый следующий продукт — дешевле и быстрее предыдущего. Это и есть портфель.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "33–40",
+          "screen": "Текст вопроса.",
+          "line": "Сколько продуктов у тебя параллельно? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 20,
+      "title": "От идеи до App Store за выходные",
+      "hook": "От идеи до приложения в App Store — у меня ушли выходные. Не месяцы.",
+      "meaning": "С AI скорость создания продукта выросла в разы. Месяцы → дни.",
+      "source": "Портфель — YGen iOS, WhoAreMe, BanchGen (запуски)",
+      "category": "AI",
+      "hookType": "Срок + контраст",
+      "productBridge": false,
+      "duration": "38с",
+      "viralPotential": "Очень высокий",
+      "payoff": "Раньше месяц — это быстро. Сейчас месяц — это медленно. И те, кто этого не понял, уже проигрывают.",
+      "cta": "Подпишись — показываю, как запускать быстро.",
+      "commentBait": "Сколько у тебя обычно занимает запуск с нуля?",
+      "tags": [
+        "AI",
+        "скорость",
+        "запуск"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "От идеи до App Store — выходные.",
+          "direction": "Срок сразу."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Не месяцы. Не полгода. Выходные.",
+          "direction": "Повтор-удар."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "AI пишет код. AI генерирует ассеты. AI собирает скриншоты. Я — собираю и проверяю.",
+          "direction": "Конкретно — разделение труда."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Раньше на это уходил месяц с командой. Сейчас — два дня соло.",
+          "direction": "Контраст «было/стало»."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Раньше месяц — это быстро. Сейчас месяц — это медленно.",
+          "direction": "Pay-off — два удара."
+        },
+        {
+          "sec": "32–38",
+          "screen": "Текст вопроса.",
+          "line": "Сколько у тебя занимает запуск? Подписывайся.",
+          "direction": "CTA."
+        }
+      ],
+      "batch": 1
+    },
+    {
+      "id": 21,
+      "title": "Я не deleting Instagram",
+      "hook": "Я не удаляю Instagram. Но я вырезал из него всё, что съедало меня.",
+      "meaning": "Можно пользоваться инструментом, не становясь его жертвой. Для этого нужно понять, что именно в нём вредит.",
+      "source": "Mellow — личное",
+      "category": "Founder",
+      "hookType": "Личная позиция",
+      "productBridge": true,
+      "batch": 2,
+      "duration": "40с",
+      "viralPotential": "Высокий",
+      "payoff": "Я не борюсь с Instagram. Я строю место, где его можно использовать, не теряя себя.",
+      "cta": "Mellow — бета. Ссылка в профиле.",
+      "commentBait": "Что в Instagram съедает тебя больше всего?",
+      "tags": [
+        "founder",
+        "Instagram",
+        "личное"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–4",
+          "screen": "Крупно, тихо.",
+          "line": "Я не удаляю Instagram.",
+          "direction": "Спокойно, без вызова."
+        },
+        {
+          "sec": "4–9",
+          "screen": "Пауза.",
+          "line": "Но я вырезал из него всё, что съедало меня.",
+          "direction": "Уточнение — что сделал."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест — перечисляешь.",
+          "line": "Ленту. Лайки. Комментарии. Счётчики. Уведомления.",
+          "direction": "Конкретно — что вырезал."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Оставил только то, ради чего заходил: опубликовать.",
+          "direction": "Что осталось."
+        },
+        {
+          "sec": "25–34",
+          "screen": "Медленно.",
+          "line": "Я не борюсь с Instagram. Я строю место, где его можно использовать, не теряя себя.",
+          "direction": "Pay-off — позиция."
+        },
+        {
+          "sec": "34–40",
+          "screen": "Текст CTA.",
+          "line": "Это Mellow. Бета — ссылка в профиле. А что съедает тебя?",
+          "direction": "Продукт + вопрос."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Приложение в App Store — это просто",
+      "hook": "Приложение в App Store — это не магия. Это чеклист из двенадцати пунктов.",
+      "meaning": "Запуск в сторе пугает сложностью, пока не разложишь на конкретные шаги.",
+      "source": "YGen / Mellow — TestFlight-релизы",
+      "category": "Продуктовая",
+      "hookType": "Снятие страха",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "38с",
+      "viralPotential": "Высокий",
+      "payoff": "App Store пугает, пока не разложишь. Двенадцать пунктов — и ты в сторе.",
+      "cta": "Подпишись — показываю, как запускать без страха.",
+      "commentBait": "Что тебя больше всего пугает в публикации приложения?",
+      "tags": [
+        "App Store",
+        "запуск",
+        "простота"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–4",
+          "screen": "Крупно.",
+          "line": "Приложение в App Store — не магия.",
+          "direction": "Сразу тезис."
+        },
+        {
+          "sec": "4–9",
+          "screen": "Пауза.",
+          "line": "Это чеклист. Двенадцать пунктов.",
+          "direction": "Цифра."
+        },
+        {
+          "sec": "9–18",
+          "screen": "Жест — загибаешь пальцы.",
+          "line": "Иконка, скриншоты, описание, ключевые слова, локализация, сертификат, профиль, сборка, заливка, ревью…",
+          "direction": "Конкретно — пункты."
+        },
+        {
+          "sec": "18–26",
+          "screen": "Ближе.",
+          "line": "Каждый — конечный. Ни один — не требует гениальности.",
+          "direction": "Снятие страха."
+        },
+        {
+          "sec": "26–33",
+          "screen": "Медленно.",
+          "line": "App Store пугает, пока не разложишь. Двенадцать пунктов — и ты в сторе.",
+          "direction": "Pay-off."
+        },
+        {
+          "sec": "33–38",
+          "screen": "Текст вопроса.",
+          "line": "Что тебя пугает в публикации? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Я не доверяю ИИ с паролями",
+      "hook": "Я никогда не даю ИИ пароли и ключи. И вот почему это критично.",
+      "meaning": "AI-ассистент должен получать только безопасный контекст. Ключи остаются на сервере.",
+      "source": "Mellow — токены HttpOnly, safe fields",
+      "category": "Безопасность",
+      "hookType": "Личное правило",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "36с",
+      "viralPotential": "Средний",
+      "payoff": "ИИ умный. Но ему не нужно знать твои ключи, чтобы быть полезным. Держи их подальше.",
+      "cta": "Подпишись — про то, как строить безопасно.",
+      "commentBait": "Доверяешь ли ты AI-инструментам свои данные?",
+      "tags": [
+        "безопасность",
+        "AI",
+        "правила"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно, серьёзно.",
+          "line": "Я никогда не даю ИИ пароли.",
+          "direction": "Жёсткое правило."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "И ключи. И токены.",
+          "direction": "Продолжение списка."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "В Mellow ассистент видит только безопасные поля профиля. Ключи остаются на сервере.",
+          "direction": "Конкретно — как устроено."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "ИИ умный. Но умный не значит безопасный.",
+          "direction": "Различение."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Ему не нужно знать твои ключи, чтобы быть полезным. Держи их подальше.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "31–36",
+          "screen": "Текст вопроса.",
+          "line": "Доверяешь ли ты AI-инструментам данные? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Семьдесят раз переснял — и это нормально",
+      "hook": "Я переснял одно видео семьдесят раз. И теперь знаю, что нормально.",
+      "meaning": "Перфекционизм в съёмке — это не признак качества. Это способ не опубликовать.",
+      "source": "Личный опыт создания контента",
+      "category": "Психология",
+      "hookType": "Личная уязвимость",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "38с",
+      "viralPotential": "Высокий",
+      "payoff": "Семьдесят дублей — это не качество. Это страх. Опубликуй на пятом — и двигайся.",
+      "cta": "Подпишись — про то, как перестать откладывать.",
+      "commentBait": "Сколько дублей ты обычно делаешь?",
+      "tags": [
+        "перфекционизм",
+        "контент",
+        "психология"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно, с облегчением.",
+          "line": "Семьдесят раз.",
+          "direction": "Цифра, тихо."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Я переснял одно видео семьдесят раз.",
+          "direction": "Признание."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Честно.",
+          "line": "Не потому что плохо. А потому что «ещё можно лучше».",
+          "direction": "Причина — перфекционизм."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "А потом понял: семьдесят дублей не делают видео лучше. Они делают меня безопаснее.",
+          "direction": "Инсайт — различение."
+        },
+        {
+          "sec": "25–33",
+          "screen": "Медленно.",
+          "line": "Семьдесят дублей — это не качество. Это страх. Опубликуй на пятом — и двигайся.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "33–38",
+          "screen": "Текст вопроса.",
+          "line": "Сколько дублей ты делаешь обычно? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Создаю контент, не открывая ленту",
+      "hook": "Я создаю контент для Instagram, не открывая Instagram.",
+      "meaning": "Публикация и потребление — разные действия. Смешивание их убивает создание.",
+      "source": "Mellow — работа без ленты",
+      "category": "Продуктовая",
+      "hookType": "Парадокс",
+      "productBridge": true,
+      "batch": 2,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "Создавать и потреблять — разные действия. Пока они в одном приложении, второе всегда побеждает.",
+      "cta": "Mellow — бета. Ссылка в профиле.",
+      "commentBait": "Как часто ты создаёшь, а как часто — потребляешь?",
+      "tags": [
+        "Mellow",
+        "создание",
+        "продукт"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Я создаю контент для Instagram.",
+          "direction": "Начало."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Не открывая Instagram.",
+          "direction": "Твист."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Захожу выложить одно — через полчаса листаю чужое. Давно заметил за собой.",
+          "direction": "Личная боль."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Поэтому я отделил публикацию от ленты. Совсем.",
+          "direction": "Решение."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Создавать и потреблять — разные действия. Пока они вместе, второе всегда побеждает.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "32–36",
+          "screen": "Текст CTA.",
+          "line": "Mellow — бета. Ссылка в профиле.",
+          "direction": "Продуктовый мост."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Один AI-промпт заменил неделя работы",
+      "hook": "Один промпт сэкономил мне неделю работы. Не преувеличение.",
+      "meaning": "Правильно сформулированный промпт — это не инструмент, это результат.",
+      "source": "BanchGen / StoryPortfolio — промпт-инжиниринг",
+      "category": "AI",
+      "hookType": "Личный результат",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Высокий",
+      "payoff": "Промпт — это не вопрос. Это спецификация. Чем точнее — тем меньше дорабатываешь.",
+      "cta": "Подпишись — показываю, что реально экономит время.",
+      "commentBait": "Какой твой промпт сэкономил больше всего времени?",
+      "tags": [
+        "AI",
+        "промптинг",
+        "продуктивность"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Один промпт — неделя работы.",
+          "direction": "Цифра-контраст."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Не преувеличение.",
+          "direction": "Усилить."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Я описал задачу: контекст, формат, ограничения, тон, что включить, что убрать.",
+          "direction": "Конкретно — что в промпте."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "ИИ выдал готовое. Не черновик. Готовое.",
+          "direction": "Результат."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Промпт — это не вопрос. Это спецификация. Чем точнее — тем меньше дорабатываешь.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "31–34",
+          "screen": "Текст вопроса.",
+          "line": "Какой промпт сэкономил тебе время? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Я не запускаю «идеальный» продукт",
+      "hook": "Я никогда не запускаю идеальный продукт. Запускаю работающий.",
+      "meaning": "Идеальный продукт — это продукт, который никогда не выйдет. Работающий — выйдет сегодня.",
+      "source": "Портфель запусков Влада",
+      "category": "Founder",
+      "hookType": "Личное правило",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "Идеальный продукт — это миф. Работающий — это продукт. Выбирай, что запускать.",
+      "cta": "Подпишись — про то, как доводить до запуска.",
+      "commentBait": "Что ты полируешь вместо запуска прямо сейчас?",
+      "tags": [
+        "founder",
+        "запуск",
+        "MVP"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Я никогда не запускаю идеальный продукт.",
+          "direction": "Правило."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Запускаю работающий.",
+          "direction": "Контраст."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Работающий — это когда: главная фича есть, остальное потом.",
+          "direction": "Определение."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Идеальный — это когда всё идеально. То есть никогда.",
+          "direction": "Различение."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Идеальный продукт — миф. Работающий — продукт. Выбирай, что запускать.",
+          "direction": "Pay-off — удар."
+        },
+        {
+          "sec": "32–36",
+          "screen": "Текст вопроса.",
+          "line": "Что ты полируешь вместо запуска? Подписывайся.",
+          "direction": "Болезненный вопрос."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Локализация без переводчика",
+      "hook": "Я перевёл приложение на три языка. Без переводчика. Без бюро.",
+      "meaning": "AI-перевод + знание целевых рынков заменяют дорогие бюро переводов.",
+      "source": "YGen / Mellow — RU/EN/ES локализация",
+      "category": "Рост",
+      "hookType": "«Без»",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Средний",
+      "payoff": "Перевод больше не стоит дорого. Он стоит один промпт и час проверки.",
+      "cta": "Подпишись — про рост без больших бюджетов.",
+      "commentBait": "На каких языках у тебя продукт?",
+      "tags": [
+        "локализация",
+        "рост",
+        "AI"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Три языка. Без переводчика.",
+          "direction": "Цифра + «без»."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Без бюро. За вечер.",
+          "direction": "Ещё «без»."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "AI переводит. Я проверяю ключевые экраны. Готово.",
+          "direction": "Как — конкретно."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Раньше это стоило неделю и деньги. Сейчас — вечер.",
+          "direction": "Контраст «было/стало»."
+        },
+        {
+          "sec": "24–30",
+          "screen": "Медленно.",
+          "line": "Перевод больше не стоит дорого. Он стоит один промпт и час проверки.",
+          "direction": "Pay-off — сдвиг рынка."
+        },
+        {
+          "sec": "30–34",
+          "screen": "Текст вопроса.",
+          "line": "На каких языках у тебя продукт? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Я удаляю половину фич",
+      "hook": "Я удаляю половину фич перед запуском. Не потому что они плохие.",
+      "meaning": "Меньше фич = больше ясности для пользователя. Каждая лишняя фича — это шум.",
+      "source": "Личный подход к разработке",
+      "category": "Продуктовая",
+      "hookType": "Контр-ожидание",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Средний",
+      "payoff": "Хороший продукт — это не то, что ты добавил. Это то, что ты убрал.",
+      "cta": "Подпишись — про продуктовое мышление.",
+      "commentBait": "Какую фичу ты бы убрал из своего продукта?",
+      "tags": [
+        "продукт",
+        "простота",
+        "дизайн"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Я удаляю половину фич.",
+          "direction": "Правило."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Перед запуском. Всегда.",
+          "direction": "Уточнение."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Не потому что плохие. А потому что отвлекают от главного.",
+          "direction": "Причина."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Чем больше фич — тем дольше пользователь понимает, зачем он здесь.",
+          "direction": "Логика."
+        },
+        {
+          "sec": "24–30",
+          "screen": "Медленно.",
+          "line": "Хороший продукт — это не то, что добавил. Это то, что убрал.",
+          "direction": "Pay-off — переворот."
+        },
+        {
+          "sec": "30–34",
+          "screen": "Текст вопроса.",
+          "line": "Какую фичу ты бы убрал? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Двадцать пять секунд, чтобы продать продукт",
+      "hook": "Я сделал видео, которое объясняет мой продукт за двадцать пять секунд. Не минуту — секунды.",
+      "meaning": "Если не можешь объяснить продукт за 25 секунд — ты не понимаешь его сам.",
+      "source": "Mellow — продукт-фильм v14, 25 сек",
+      "category": "Контент",
+      "hookType": "Цифра + испытание",
+      "productBridge": true,
+      "batch": 2,
+      "duration": "38с",
+      "viralPotential": "Средний",
+      "payoff": "Если ты не можешь за двадцать пять секунд — ты не объясняешь продукт. Ты прячешься за деталями.",
+      "cta": "Mellow — бета. Ссылка в профиле.",
+      "commentBait": "Можешь объяснить свой продукт за 25 секунд?",
+      "tags": [
+        "Mellow",
+        "питч",
+        "контент"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Двадцать пять секунд.",
+          "direction": "Цифра."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Столько нужно, чтобы объяснить мой продукт.",
+          "direction": "Испытание."
+        },
+        {
+          "sec": "9–18",
+          "screen": "Жест.",
+          "line": "Я переписывал это видео четырнадцать раз. Пока не влезло в двадцать пять секунд.",
+          "direction": "Процесс — «четырнадцать раз»."
+        },
+        {
+          "sec": "18–26",
+          "screen": "Ближе.",
+          "line": "Каждая лишняя секунда — это то, что я не смог объяснить.",
+          "direction": "Инсайт."
+        },
+        {
+          "sec": "26–33",
+          "screen": "Медленно.",
+          "line": "Не можешь за двадцать пять секунд — ты не объясняешь. Ты прячешься за деталями.",
+          "direction": "Pay-off — укол."
+        },
+        {
+          "sec": "33–38",
+          "screen": "Текст CTA.",
+          "line": "Можешь объяснить свой продукт за 25 секунд? Mellow — бета.",
+          "direction": "Продукт + вопрос."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Пятьдесят постов заготовил заранее",
+      "hook": "Я заготовил пятьдесят постов перед запуском. До первого подписчика.",
+      "meaning": "Контент нужно готовить до того, как он понадобится. Когда понадобится — будет поздно начинать.",
+      "source": "Mellow — 50 warm-up Threads-постов",
+      "category": "Рост",
+      "hookType": "Подготовка",
+      "productBridge": true,
+      "batch": 2,
+      "duration": "36с",
+      "viralPotential": "Средний",
+      "payoff": "Контент нужно делать до того, как он понадобится. Когда понадобится — поздно начинать.",
+      "cta": "Подпишись — про то, как готовиться к запуску.",
+      "commentBait": "Сколько контента у тебя заготовлено?",
+      "tags": [
+        "контент",
+        "запуск",
+        "подготовка"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Пятьдесят постов.",
+          "direction": "Цифра."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Заготовил. До первого подписчика.",
+          "direction": "Уточнение — «до»."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Не потому что знаю, что сказать. А потому что когда придут люди — не будет времени думать.",
+          "direction": "Причина."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Пятьдесят постов — это两个月 ежедневной публикации. Без «что написать сегодня».",
+          "direction": "Что это даёт."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Контент нужно делать до того, как понадобится. Когда понадобится — поздно начинать.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "32–36",
+          "screen": "Текст вопроса.",
+          "line": "Сколько контента у тебя заготовлено? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Я строю медленно, чтобы вырасти быстро",
+      "hook": "Я строю медленно. Чтобы вырасти быстро.",
+      "meaning": "Медленная, продуманная база позволяет потом расти без переделок.",
+      "source": "Личный подход к продуктам",
+      "category": "Founder",
+      "hookType": "Парадокс",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Средний",
+      "payoff": "Быстрый рост на хлипкой базе — это пожар. Медленная база — это рост, который не останавливается.",
+      "cta": "Подпишись — про путь без коротких путей.",
+      "commentBait": "Ты предпочитаешь быстро или надёжно?",
+      "tags": [
+        "founder",
+        "стратегия",
+        "пациент"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Я строю медленно.",
+          "direction": "Тезис."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Чтобы вырасти быстро.",
+          "direction": "Кажущееся противоречие."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Каждый выбор делаю так, чтобы не переделывать через месяц.",
+          "direction": "Что значит «медленно»."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Это не медленно. Это без переделок.",
+          "direction": "Различение."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Быстрый рост на хлипкой базе — пожар. Медленная база — рост, который не останавливается.",
+          "direction": "Pay-off — метафора."
+        },
+        {
+          "sec": "31–34",
+          "screen": "Текст вопроса.",
+          "line": "Быстро или надёжно? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "ИИ не заменит тебя. Он заменит того, кто не использует ИИ.",
+      "hook": "ИИ не заменит тебя. Он заменит того, кто им не пользуется.",
+      "meaning": "Конкуренция сместилась — теперь ты соревнуешься с людьми+ИИ, а не с ИИ напрямую.",
+      "source": "Личное наблюдение",
+      "category": "AI",
+      "hookType": "Переформулировка",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "30с",
+      "viralPotential": "Высокий",
+      "payoff": "Бояться ИИ бессмысленно. Бояться людей с ИИ — разумно.",
+      "cta": "Подпишись — про то, как работать с ИИ, а не против него.",
+      "commentBait": "Используешь ли ты ИИ в работе каждый день?",
+      "tags": [
+        "AI",
+        "будущее",
+        "работа"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Все боятся, что ИИ их заменит.",
+          "direction": "Констатация страха."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Неправильно боятся.",
+          "direction": "Сдвиг."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "ИИ не заменит тебя. Он заменит того, кто им не пользуется.",
+          "direction": "Переформулировка — ядро."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Ты соревнуешься не с машиной. Ты соревнуешься с человеком, у которого есть машина.",
+          "direction": "Уточнение конкуренции."
+        },
+        {
+          "sec": "24–28",
+          "screen": "Медленно.",
+          "line": "Бояться ИИ бессмысленно. Бояться людей с ИИ — разумно.",
+          "direction": "Pay-off."
+        },
+        {
+          "sec": "28–30",
+          "screen": "Текст вопроса.",
+          "line": "Используешь ли ИИ каждый день? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Перестал писать посты «для всех»",
+      "hook": "Я перестал писать посты для всех. Начал писать для одного человека.",
+      "meaning": "Контент «для всех» не цепляет никого. Контент для конкретного человека цепляет похожих.",
+      "source": "Личный подход к контенту",
+      "category": "Контент",
+      "hookType": "Личный сдвиг",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "32с",
+      "viralPotential": "Высокий",
+      "payoff": "Когда пишешь для всех — не цепляешь никого. Когда для одного — цепляешь похожих.",
+      "cta": "Подпишись — про контент, который работает.",
+      "commentBait": "Кому ты пишешь — для всех или для кого-то конкретного?",
+      "tags": [
+        "контент",
+        "аудитория",
+        "фокус"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Я перестал писать для всех.",
+          "direction": "Что изменил."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Теперь пишу для одного человека.",
+          "direction": "Что вместо."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Представляю одного: его боли, его день, его сомнения. И пишу ему.",
+          "direction": "Как — конкретно."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Парадокс: чем у́же адресат — тем больше людей узнают себя.",
+          "direction": "Инсайт."
+        },
+        {
+          "sec": "24–29",
+          "screen": "Медленно.",
+          "line": "Когда пишешь для всех — не цепляешь никого. Для одного — цепляешь похожих.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "29–32",
+          "screen": "Текст вопроса.",
+          "line": "Кому ты пишешь? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Я не верю в product-market fit с первой попытки",
+      "hook": "Я не верю в product-market fit с первой попытки. И ты не верь.",
+      "meaning": "PMF — это не озарение, а результат десятков итераций на основе реакции реальных людей.",
+      "source": "Опыт запусков Влада",
+      "category": "Founder",
+      "hookType": "Контр-миф",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Высокий",
+      "payoff": "Product-market fit — это не момент. Это накопление. Каждая итерация тебя ближе.",
+      "cta": "Подпишись — про реальный путь к продукту.",
+      "commentBait": "Сколько итераций у тебя было?",
+      "tags": [
+        "founder",
+        "PMF",
+        "итерации"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Я не верю в product-market fit с первой попытки.",
+          "direction": "Тезис."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "И ты не верь.",
+          "direction": "Обращение."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Это не озарение. Это результат десятков итераций по реакции людей.",
+          "direction": "Что это на деле."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Каждая неудачная попытка — это не провал. Это информация.",
+          "direction": "Переосмысление неудачи."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Product-market fit — не момент. Это накопление. Каждая итерация ближе.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "31–34",
+          "screen": "Текст вопроса.",
+          "line": "Сколько итераций у тебя? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Главная фича — её отсутствие",
+      "hook": "Главная фича моего приложения — то, чего в нём нет.",
+      "meaning": "Иногда продукт определяется не тем, что добавил, а тем, что принципиально убрал.",
+      "source": "Mellow — отсутствие feed/likes/comments",
+      "category": "Продуктовая",
+      "hookType": "Парадокс",
+      "productBridge": true,
+      "batch": 2,
+      "duration": "36с",
+      "viralPotential": "Средний",
+      "payoff": "Иногда лучший продукт — это продукт, в котором нет того, что есть у всех.",
+      "cta": "Mellow — бета. Ссылка в профиле.",
+      "commentBait": "Что бы ты убрал из своего любимого приложения?",
+      "tags": [
+        "Mellow",
+        "продукт",
+        "дизайн"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Главная фича моего приложения.",
+          "direction": "Начало."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "То, чего в нём нет.",
+          "direction": "Твист — парадокс."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Нет ленты. Нет лайков. Нет комментариев. Нет счётчиков.",
+          "direction": "Перечисление «нет»."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "И именно отсутствие этого — то, ради чего им пользуются.",
+          "direction": "Почему это работает."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Лучший продукт — иногда тот, в котором нет того, что есть у всех.",
+          "direction": "Pay-off — переворот."
+        },
+        {
+          "sec": "32–36",
+          "screen": "Текст CTA.",
+          "line": "Mellow — бета. Что бы ты убрал из любимого приложения?",
+          "direction": "Продукт + вопрос."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "title": "Решил проблему, которой у меня не было",
+      "hook": "Я один раз два месяца строил решение проблемы, которой у меня не было.",
+      "meaning": "Строить «на вырост» или «может пригодится» — это способ не решить реальную проблему.",
+      "source": "Личный опыт (универсальный паттерн)",
+      "category": "Founder",
+      "hookType": "Личная ошибка",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Высокий",
+      "payoff": "Не строй то, что может пригодиться. Строй то, что болит прямо сейчас.",
+      "cta": "Подпишись — про ошибки, которые учат.",
+      "commentBait": "Над чем ты работаешь «на потом»?",
+      "tags": [
+        "founder",
+        "ошибки",
+        "фокус"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно, честно.",
+          "line": "Два месяца.",
+          "direction": "Цифра."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Я строил решение проблемы, которой у меня не было.",
+          "direction": "Признание ошибки."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "«Может пригодится», «когда вырасту», «пусть будет».",
+          "direction": "Оправдания — цитируешь себя."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Этих проблем не существует. Существует только то, что болит сейчас.",
+          "direction": "Инсайт."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Не строй то, что может пригодиться. Строй то, что болит прямо сейчас.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "31–34",
+          "screen": "Текст вопроса.",
+          "line": "Над чем ты работаешь «на потом»? Подписывайся.",
+          "direction": "Болезненный вопрос."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "title": "Я делаю скучные вещи, которые работают",
+      "hook": "Мой секрет в том, что я делаю скучные вещи. Каждый день. Без вдохновения.",
+      "meaning": "Результат — не от ярких идей, а от повторения скучных, но работающих действий.",
+      "source": "Личный подход",
+      "category": "Founder",
+      "hookType": "Анти-романтика",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "34с",
+      "viralPotential": "Средний",
+      "payoff": "Вдохновение переоценено. Дисциплина недооценена. Результаты приходят ко второй.",
+      "cta": "Подпишись — про путь, а не про магию.",
+      "commentBait": "Какая скучная вещь даёт тебе результат?",
+      "tags": [
+        "founder",
+        "дисциплина",
+        "работа"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Мой секрет — скучные вещи.",
+          "direction": "Тезис-парадокс."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Каждый день. Без вдохновения.",
+          "direction": "Уточнение."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест — перечисляешь.",
+          "line": "Отвечаю на письма. Дорабатываю фичи. Проверяю метрики. Пишу контент.",
+          "direction": "Конкретно — что."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Ничего красивого. Но каждое двигает продукт вперёд.",
+          "direction": "Почему работает."
+        },
+        {
+          "sec": "25–31",
+          "screen": "Медленно.",
+          "line": "Вдохновение переоценено. Дисциплина недооценена. Результаты приходят ко второй.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "31–34",
+          "screen": "Текст вопроса.",
+          "line": "Какая скучная вещь даёт результат? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Хороший продукт молчит о своих фичах",
+      "hook": "Лучший продукт не рассказывает о своих фичах. Он решает проблему.",
+      "meaning": "Продажа фич создаёт шум. Продажа результата создаёт доверие.",
+      "source": "Личный продуктовый подход",
+      "category": "Продуктовая",
+      "hookType": "Контр-маркетинг",
+      "productBridge": false,
+      "batch": 2,
+      "duration": "32с",
+      "viralPotential": "Средний",
+      "payoff": "Люди не покупают фичи. Они покупают отсутствие проблемы.",
+      "cta": "Подпишись — про продуктовое мышление.",
+      "commentBait": "Что ты продаешь — фичи или результат?",
+      "tags": [
+        "продукт",
+        "маркетинг",
+        "продажи"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно.",
+          "line": "Лучший продукт не рассказывает о фичах.",
+          "direction": "Тезис."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Он решает проблему.",
+          "direction": "Что вместо."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Никому не важно, что у тебя двадцать функций. Важно — какую боль ты убрал.",
+          "direction": "Различение."
+        },
+        {
+          "sec": "17–24",
+          "screen": "Ближе.",
+          "line": "Фичи — это шум. Результат — это сигнал.",
+          "direction": "Метафора."
+        },
+        {
+          "sec": "24–29",
+          "screen": "Медленно.",
+          "line": "Люди не покупают фичи. Они покупают отсутствие проблемы.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "29–32",
+          "screen": "Текст вопроса.",
+          "line": "Что ты продаёшь — фичи или результат? Подписывайся.",
+          "direction": "CTA."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Я не знаю, сработает ли. Поэтому делаю.",
+      "hook": "Я не знаю, сработает ли мой продукт. Поэтому и делаю его.",
+      "meaning": "Неопределённость — это не причина остановиться. Это причина проверить.",
+      "source": "Личная позиция",
+      "category": "Founder",
+      "hookType": "Личная честность",
+      "productBridge": true,
+      "batch": 2,
+      "duration": "36с",
+      "viralPotential": "Высокий",
+      "payoff": "Не знать — нормально. Останавливаться из-за незнания — нет. Единственный способ узнать — сделать.",
+      "cta": "Подпишись — иду путём, который не известен заранее.",
+      "commentBait": "Чего ты не делаешь, потому что не знаешь, сработает ли?",
+      "tags": [
+        "founder",
+        "неопределённость",
+        "действие"
+      ],
+      "storyboard": [
+        {
+          "sec": "0–5",
+          "screen": "Крупно, честно.",
+          "line": "Я не знаю, сработает ли мой продукт.",
+          "direction": "Уязвимость."
+        },
+        {
+          "sec": "5–9",
+          "screen": "Пауза.",
+          "line": "Поэтому и делаю его.",
+          "direction": "Твист — причина."
+        },
+        {
+          "sec": "9–17",
+          "screen": "Жест.",
+          "line": "Если бы знал — не было бы продукта. Была бы гарантия.",
+          "direction": "Логика."
+        },
+        {
+          "sec": "17–25",
+          "screen": "Ближе.",
+          "line": "Гарантия — это когда уже поздно что-то делать.",
+          "direction": "Инсайт."
+        },
+        {
+          "sec": "25–32",
+          "screen": "Медленно.",
+          "line": "Не знать — нормально. Останавливаться из-за незнания — нет. Узнать можно только сделав.",
+          "direction": "Pay-off — правило."
+        },
+        {
+          "sec": "32–36",
+          "screen": "Текст вопроса + CTA.",
+          "line": "Чего ты не делаешь из-за неуверенности? Подписывайся.",
+          "direction": "Болезненный вопрос."
+        }
+      ]
+    }
+  ]
+}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('scenarios-data').textContent);
+  const scenarios = DATA.scenarios;
+
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('mellow-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const cur = root.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('mellow-theme', next);
+  });
+
+  let activeBatch = 'all', activeCat = 'all', activeBridge = 'all', query = '';
+  const cats = ['all', ...Array.from(new Set(scenarios.map(s => s.category)))];
+
+  const batchChips = document.getElementById('batchChips');
+  [['all','Все партии'],['1','Партия 1 — кейсы'],['2','Партия 2 — личные']].forEach(([v,label]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (v === 'all' ? ' active' : '');
+    b.textContent = label;
+    b.onclick = () => { activeBatch = v; syncBatchChips(); render(); };
+    batchChips.appendChild(b);
+  });
+  function syncBatchChips(){
+    Array.from(batchChips.children).forEach((chip,i) => {
+      const val = ['all','1','2'][i];
+      chip.classList.toggle('active', val === activeBatch);
+    });
+  }
+
+  const catChips = document.getElementById('catChips');
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (c === 'all' ? ' active' : '');
+    b.textContent = c === 'all' ? 'Все категории' : c;
+    b.onclick = () => { activeCat = c; syncChips('cat'); render(); };
+    catChips.appendChild(b);
+  });
+  const bridgeChips = document.getElementById('bridgeChips');
+  [['all','Все'],['yes','С продуктом Mellow'],['no','Без продукта']].forEach(([v,label]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (v === 'all' ? ' active' : '');
+    b.textContent = label;
+    b.onclick = () => { activeBridge = v; syncChips('bridge'); render(); };
+    bridgeChips.appendChild(b);
+  });
+  function syncChips(which){
+    const container = which === 'cat' ? catChips : bridgeChips;
+    const active = which === 'cat' ? activeCat : activeBridge;
+    const vals = which === 'cat' ? cats : [['all','Все'],['yes','С продуктом Mellow'],['no','Без продукта']].map(x=>x[0]);
+    Array.from(container.children).forEach((chip,i) => {
+      chip.classList.toggle('active', vals[i] === active);
+    });
+  }
+
+  document.getElementById('search').addEventListener('input', e => { query = e.target.value.toLowerCase().trim(); render(); });
+
+  function matches(s){
+    if (activeBatch !== 'all' && String(s.batch) !== activeBatch) return false;
+    if (activeCat !== 'all' && s.category !== activeCat) return false;
+    if (activeBridge === 'yes' && !s.productBridge) return false;
+    if (activeBridge === 'no' && s.productBridge) return false;
+    if (query){
+      const hay = [s.title,s.hook,s.meaning,s.payoff,s.cta,s.commentBait,(s.tags||[]).join(' '),(s.storyboard||[]).map(x=>x.line+x.direction).join(' ')].join(' ').toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    const grid = document.getElementById('grid');
+    const filtered = scenarios.filter(matches);
+    document.getElementById('counter').textContent = filtered.length + ' ' + plural(filtered.length, ['сценарий','сценария','сценариев']);
+    grid.innerHTML = '';
+    if (!filtered.length){ grid.innerHTML = '<div class="empty">Ничего не найдено. Сбрось фильтры.</div>'; return; }
+    filtered.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-head">
+          <span class="card-num">№ ${String(s.id).padStart(2,'0')} · ${esc(s.category)}</span>
+          <span class="card-num">${esc(s.duration)}</span>
+        </div>
+        <div class="card-title">${esc(s.title)}</div>
+        <div>
+          <span class="block-label">🪝 Хук · первые 3 сек</span>
+          <div class="block-hook">${esc(s.hook)}</div>
+        </div>
+        <div>
+          <span class="block-label">Смысл</span>
+          <div class="block-meaning">${esc(s.meaning)}</div>
+        </div>
+        <div class="block-payoff">⟶ ${esc(s.payoff)}</div>
+        ${s.source ? `<div class="card-source">📁 ${esc(s.source)}</div>` : ''}
+        <div class="tag-row">
+          <span class="tag">${esc(s.hookType)}</span>
+          <span class="tag">${esc(s.viralPotential)}</span>
+          ${s.productBridge ? '<span class="tag bridge">Mellow</span>' : ''}
+        </div>`;
+      card.onclick = () => openModal(s);
+      grid.appendChild(card);
+    });
+  }
+
+  function openModal(s){
+    const rows = s.storyboard.map(r => `
+      <tr>
+        <td class="sec">${esc(r.sec)}</td>
+        <td>
+          <div class="line">${esc(r.line) || '<span style="color:var(--muted)">—</span>'}</div>
+          ${r.direction ? `<div class="dir">${esc(r.direction)}</div>` : ''}
+        </td>
+      </tr>`).join('');
+    document.getElementById('modal').innerHTML = `
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">×</button>
+      <div class="m-num">СЦЕНАРИЙ № ${String(s.id).padStart(2,'0')} · ${esc(s.category)} · ${esc(s.duration)}</div>
+      ${s.source ? `<div style="font-size:12px;color:var(--muted);font-style:italic;margin-top:6px">📁 Источник: ${esc(s.source)}</div>` : ''}
+      <h2>${esc(s.title)}</h2>
+      <div class="m-hook">«${esc(s.hook)}»</div>
+      <div class="section-label">Смысл</div>
+      <div class="m-meaning">${esc(s.meaning)}</div>
+      <div class="section-label">Посекундная раскадровка</div>
+      <table class="story">${rows}</table>
+      <div class="section-label">Pay-off</div>
+      <div class="payoff">${esc(s.payoff)}</div>
+      <div class="cta-box"><b>CTA</b>${esc(s.cta)}</div>
+      <div class="comment-box"><b>Байт на комменты</b>${esc(s.commentBait)}</div>
+      <div class="tag-row" style="margin-top:16px">
+        ${(s.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+        ${s.productBridge ? '<span class="tag bridge">Продуктовый мост</span>' : ''}
+      </div>
+      <button class="copy-btn" id="copyBtn">Скопировать сценарий</button>
+    `;
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('copyBtn').onclick = () => copyScenario(s);
+  }
+  window.closeModal = () => document.getElementById('overlay').classList.remove('open');
+  document.getElementById('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function copyScenario(s){
+    const text = buildPlainText(s);
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Скопировано ✓'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Скопировать сценарий'; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+  function buildPlainText(s){
+    let out = `СЦЕНАРИЙ №${s.id} — ${s.title}\n`;
+    out += `Категория: ${s.category} | Длительность: ${s.duration} | Хук: ${s.hookType} | Виральность: ${s.viralPotential}\n`;
+    if (s.source) out += `Источник: ${s.source}\n`;
+    out += `\n`;
+    out += `ХУК:\n${s.hook}\n\n`;
+    out += `СМЫСЛ:\n${s.meaning}\n\n`;
+    out += `РАСКАДРОВКА:\n`;
+    s.storyboard.forEach(r => { out += `[${r.sec}] ${r.line}\n   → ${r.direction}\n`; });
+    out += `\nPAY-OFF:\n${s.payoff}\n\n`;
+    out += `CTA: ${s.cta}\nБАЙТ НА КОММЕНТЫ: ${s.commentBait}\n`;
+    return out;
+  }
+
+  function esc(str){
+    return String(str == null ? '' : str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function plural(n, forms){
+    const n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+    return forms[2];
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
